@@ -219,3 +219,9 @@ __marimo__/
 
 labs/lab01/data/
 .DS_Store
+.venv/
+__pycache__/
+labs/lab3/data/*.sqlite3
+labs/lab3/data/*.sqlite3-*
+labs/lab3/data/*.db
+labs/lab3/data/*.db-*

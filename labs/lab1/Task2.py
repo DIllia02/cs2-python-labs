@@ -1,6 +1,3 @@
-import os
-import sys
-
 def main():
     print("*Завдання 2*\n")
 
@@ -78,6 +75,7 @@ def main():
             print(
                 f'| Користувач "{username}" | Ресурс: "{resource_name}" | Cтатус: {status} \n'
             )
+
 
 if __name__ == "__main__":
     main()

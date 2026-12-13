@@ -2,7 +2,7 @@ import os
 import sys
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../")))
-from labs.lab1 import task1, Task2, Task3
+from labs.lab1 import task1, task2, task3
 
 
 def main():
@@ -10,9 +10,9 @@ def main():
 
     task1.main()
 
-    Task2.main()
+    task2.main()
 
-    Task3.main()
+    task3.main()
 
 
 if __name__ == "__main__":

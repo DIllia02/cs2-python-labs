@@ -4,8 +4,12 @@ import json
 import os
 import sys
 from datetime import datetime
+from zoneinfo import ZoneInfo
+
+from shared.student import VARIANT_NUMBER
+
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../"))
-from shared.student import  VARIANT_NUMBER
+
 
 sys.path.append(PROJECT_ROOT)
 
@@ -16,8 +20,6 @@ def main():
 
     class ValidationError(Exception):
         """Виняток для паролів, що не відповідають мінімальній довжині."""
-
-        pass
 
     MIN_LENGTH = 13
 
@@ -62,23 +64,26 @@ def main():
                         user_data = create_user(username, password)
                         writer.writerow(user_data)
                     except (ValueError, ValidationError) as e:
-                        print(f"{RED}[ERROR] Не вдалося створити користувача {username}: {e}{RESET}")
-        except (FileNotFoundError, PermissionError, IOError) as e:
+                        print(
+                            f"{RED}[ERROR] Не вдалося створити користувача {username}: {e}{RESET}"
+                        )
+        except (OSError, FileNotFoundError, PermissionError) as e:
             print(f"{RED}[ERROR] Помилка запису файлу бази даних: {e}{RESET}\n")
 
     def log_event(func):
         def wrapper(username, password, *args, **kwargs):
             try:
                 result = func(username, password, *args, **kwargs)
-            except Exception as e:
+            except Exception:
                 result = False
-                raise e
+                raise 
+            
             finally:
                 log_entry = {
                     "event": "login",
                     "user": username,
                     "result": "success" if result else "failure",
-                    "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                    "timestamp": datetime.now( ZoneInfo("Europe/Kyiv") ).strftime("%Y-%m-%d %H:%M:%S"),
                     "args": [username, password],
                     "kwargs": kwargs,
                 }
@@ -86,7 +91,7 @@ def main():
                     with open(LOG_JSON_PATH, "a", encoding="utf-8") as log_file:
                         json.dump(log_entry, log_file, ensure_ascii=False)
                         log_file.write("\n")
-                except (FileNotFoundError, PermissionError, IOError) as e:
+                except (OSError, FileNotFoundError, PermissionError) as e:
                     print(f"{RED}[ERROR] Помилка запису логу: {e}{RESET}")
 
             return result
@@ -138,10 +143,10 @@ def main():
         print("-" * 70)
         for row in users_db:
             print(f"{row['login']:<15} | {row['password_hash']}")
-    except (FileNotFoundError, PermissionError, IOError) as e:
+    except (OSError, FileNotFoundError, PermissionError) as e:
         print(f"[ERROR] Не вдалося прочитати CSV: {e}")
 
-    test_credentials = list(users_to_register) 
+    test_credentials = list(users_to_register)
 
     print()
 
