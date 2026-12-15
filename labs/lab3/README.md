@@ -22,17 +22,17 @@ pip install -r requirements.txt
 Команди виконуються з кореня репозиторію.
 
 ```bash
-python -m labs.lab03.database    # створити таблиці
-python -m labs.lab03.seed        # 3 категорії та 8 записів
+python -m labs.lab3.database    # створити таблиці
+python -m labs.lab3.seed        # 3 категорії та 8 записів
 ```
 
 Повторний запуск `seed` не змінює непорожню базу. Щоб почати заново, видаліть
-`labs/lab03/data/lab3.sqlite3`.
+`labs/lab3/data/lab3.sqlite3`.
 
 ## Запуск API
 
 ```bash
-uvicorn labs.lab03.main:app --reload --host 127.0.0.1 --port 8000
+uvicorn labs.lab3.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 Swagger UI: http://127.0.0.1:8000/docs, OpenAPI: http://127.0.0.1:8000/openapi.json
@@ -58,6 +58,6 @@ curl -i -X POST "http://127.0.0.1:8000/records/bulk" \
 ## Перевірка стилю
 
 ```bash
-ruff check labs/lab03
-ruff format --check labs/lab03
+ruff check labs/lab3
+ruff format --check labs/lab3
 ```

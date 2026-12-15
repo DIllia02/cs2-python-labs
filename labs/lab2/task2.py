@@ -89,7 +89,7 @@ def load_headers(path: Path) -> list[tuple[str, dict[str, str]]]:
         raise ValueError(f"Invalid JSON in {path}: {exc}") from exc
 
     if not isinstance(raw, list):
-        raise ValueError("Top-level JSON value must be a list of resources")
+        raise TypeError("Top-level JSON value must be a list of resources")
 
     result: list[tuple[str, dict[str, str]]] = []
     for index, item in enumerate(raw):

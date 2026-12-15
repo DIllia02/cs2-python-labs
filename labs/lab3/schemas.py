@@ -1,4 +1,3 @@
-
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -31,7 +30,6 @@ class RecordCreate(StrictModel):
         description="Тривалість опрацювання, хвилини (>= 0)",
     )
     status: Status = Field(description="Стан перевірки вимірювання")
-
 
 class RecordReplace(RecordCreate):
     """Тіло запиту PUT: усі змінювані поля обов'язкові."""

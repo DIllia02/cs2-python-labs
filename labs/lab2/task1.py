@@ -7,7 +7,7 @@ import os
 import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
-from typing import Any
+from typing import Any, ClassVar
 
 PBKDF2_ITERATIONS = 200_000
 SALT_SIZE_BYTES = 16
@@ -156,7 +156,7 @@ class AuditLog:
 class UserAccount:
     """Обліковий запис: композиція User, Session та AuditLog."""
 
-    _ALLOWED_KEYS: dict[str, type | tuple[type, ...]] = {
+    _ALLOWED_KEYS: ClassVar[dict[str, type | tuple[type, ...]]] = {
         "user": User,
         "session": (Session, type(None)),
         "audit": AuditLog,

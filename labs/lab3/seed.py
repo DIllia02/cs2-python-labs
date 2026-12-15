@@ -1,4 +1,3 @@
-
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -10,14 +9,12 @@ from labs.lab3.schemas import RecordCreate
 
 SEED_PATH = Path(__file__).resolve().parent / "data" / "seed.json"
 
-
 class SeedCategory(BaseModel):
 
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
 
     id: int = Field(gt=0)
     name: str = Field(min_length=2, max_length=40)
-
 
 class SeedData(BaseModel):
 
